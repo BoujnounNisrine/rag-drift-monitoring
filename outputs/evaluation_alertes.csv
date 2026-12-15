@@ -1,0 +1,15 @@
+politique,week,label,vt_exactitude,part_reponses_obsoletes,latence_p95_ms,degradation_reelle,recommandation,verdict
+revue_humaine,1,S1 Semaine normale,0.8636363636363636,0.0,1783.135,False,AUCUNE_ACTION,RAS (correct)
+revue_humaine,2,S2 Black Friday,0.839041095890411,0.0,1755.1650000000002,False,SURVEILLER,RAS (correct)
+revue_humaine,3,S3 Réindexation (politique v2),0.8412162162162162,0.05555555555555555,2318.0150000000003,True,REVUE_CHANGEMENT,vraie alerte
+revue_humaine,4,S4 Lancement VoltaWatch,0.5836177474402731,0.0,1772.1650000000002,True,REVUE_DONNEES,vraie alerte
+revue_humaine,5,S5 VoltaWatch,0.9112627986348123,0.0,1750.785,False,SURVEILLER,RAS (correct)
+revue_humaine,6,S6 VoltaWatch,0.9010238907849829,0.0,1751.445,False,AUCUNE_ACTION,RAS (correct)
+revue_humaine,7,S7 VoltaWatch,0.8843537414965986,0.0,1766.065,False,AUCUNE_ACTION,RAS (correct)
+sans_revue,1,S1 Semaine normale,0.8636363636363636,0.0,1783.135,False,AUCUNE_ACTION,RAS (correct)
+sans_revue,2,S2 Black Friday,0.839041095890411,0.0,1755.1650000000002,False,SURVEILLER,RAS (correct)
+sans_revue,3,S3 Réindexation (politique v2),0.8412162162162162,0.05555555555555555,2318.0150000000003,True,REVUE_CHANGEMENT,vraie alerte
+sans_revue,4,S4 Lancement VoltaWatch,0.5597269624573379,0.04672897196261682,2276.865,True,REVUE_DONNEES,vraie alerte
+sans_revue,5,S5 VoltaWatch,0.552901023890785,0.02403846153846154,2280.7,True,REVUE_DONNEES,vraie alerte
+sans_revue,6,S6 VoltaWatch,0.5699658703071673,0.026905829596412557,2273.415,True,REVUE_DONNEES,vraie alerte
+sans_revue,7,S7 VoltaWatch,0.608843537414966,0.05531914893617021,2263.17,True,REVUE_DONNEES,vraie alerte

@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+notebooks/
+tests/
+docs/
+tools/
+outputs/traces_*.csv
+outputs/fig_*.png
+*.zip

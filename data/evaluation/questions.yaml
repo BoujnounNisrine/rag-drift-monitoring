@@ -1,0 +1,429 @@
+# Jeu de référence annoté (golden set) des Quality Gates, comme data/evaluation/questions.yaml du TP3.
+# politique : toutes = toujours utilisé ; v1 / v2 = selon la version de la politique de retour en vigueur
+# (quand la politique change, la réponse attendue change : le jeu de référence est versionné avec le corpus).
+# attendu : null = le RAG doit s'abstenir (question hors périmètre).
+- question: Quel est le délai de livraison ?
+  attendu: LIV-01
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: En combien de jours je reçois ma commande ?
+  attendu: LIV-01
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Quand ma commande sera-t-elle livrée ?
+  attendu: LIV-01
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Est-ce que vous proposez la livraison express ?
+  attendu: LIV-02
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Combien coûte la livraison en 24h ?
+  attendu: LIV-02
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Je peux être livré demain ?
+  attendu: LIV-02
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Comment suivre mon colis ?
+  attendu: LIV-03
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Où trouver mon numéro de suivi ?
+  attendu: LIV-03
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Je veux savoir où est mon colis
+  attendu: LIV-03
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Mon colis est perdu, que faire ?
+  attendu: LIV-04
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: J'ai reçu un colis endommagé
+  attendu: LIV-04
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Le colis est arrivé abîmé
+  attendu: LIV-04
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Livrez-vous en Suisse ?
+  attendu: LIV-05
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Vous livrez à l'international ?
+  attendu: LIV-05
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Combien de jours pour une livraison en Allemagne ?
+  attendu: LIV-05
+  theme: livraison
+  nouveau_produit: false
+  politique: toutes
+- question: Combien de jours ai-je pour retourner un article ?
+  attendu: RET-01
+  theme: retours
+  nouveau_produit: false
+  politique: v1
+- question: Quel est le délai de retour ?
+  attendu: RET-01
+  theme: retours
+  nouveau_produit: false
+  politique: v1
+- question: Je peux encore retourner mon article ?
+  attendu: RET-01
+  theme: retours
+  nouveau_produit: false
+  politique: v1
+- question: Comment obtenir une étiquette de retour ?
+  attendu: RET-02
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Comment renvoyer un article ?
+  attendu: RET-02
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Où déposer mon colis de retour ?
+  attendu: RET-02
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Je veux échanger la taille
+  attendu: RET-03
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Comment faire un échange contre une autre couleur ?
+  attendu: RET-03
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Puis-je échanger mon article ?
+  attendu: RET-03
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Quand vais-je recevoir mon remboursement ?
+  attendu: RET-04
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Je n'ai pas reçu mon remboursement
+  attendu: RET-04
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Sur quelle carte est fait le remboursement ?
+  attendu: RET-04
+  theme: retours
+  nouveau_produit: false
+  politique: toutes
+- question: Quels moyens de paiement acceptez-vous ?
+  attendu: PAY-01
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Je peux payer avec PayPal ?
+  attendu: PAY-01
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Acceptez-vous Apple Pay ?
+  attendu: PAY-01
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Peut-on payer en plusieurs fois ?
+  attendu: PAY-02
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Paiement en 3 fois sans frais possible ?
+  attendu: PAY-02
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Je voudrais payer en 4 fois
+  attendu: PAY-02
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Où trouver ma facture ?
+  attendu: PAY-03
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: J'ai besoin d'une facture PDF
+  attendu: PAY-03
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Comment télécharger ma facture ?
+  attendu: PAY-03
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Mon paiement est refusé
+  attendu: PAY-04
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Pourquoi ma carte est refusée ?
+  attendu: PAY-04
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Paiement refusé, que faire ?
+  attendu: PAY-04
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Où saisir mon code promo ?
+  attendu: PAY-05
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Mon code promo ne marche pas
+  attendu: PAY-05
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Peut-on cumuler deux codes promo ?
+  attendu: PAY-05
+  theme: paiement
+  nouveau_produit: false
+  politique: toutes
+- question: Comment créer un compte ?
+  attendu: CPT-01
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Je veux ouvrir un compte client
+  attendu: CPT-01
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: inscription sur le site
+  attendu: CPT-01
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: J'ai oublié mon mot de passe
+  attendu: CPT-02
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Comment réinitialiser mon mot de passe ?
+  attendu: CPT-02
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Je n'arrive plus à me connecter, mot de passe perdu
+  attendu: CPT-02
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Comment modifier mon adresse de livraison ?
+  attendu: CPT-03
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Je me suis trompé d'adresse
+  attendu: CPT-03
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Changer l'adresse de ma commande
+  attendu: CPT-03
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Comment supprimer mon compte ?
+  attendu: CPT-04
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Je veux effacer mes données personnelles
+  attendu: CPT-04
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Suppression de compte et RGPD
+  attendu: CPT-04
+  theme: compte
+  nouveau_produit: false
+  politique: toutes
+- question: Quelle est la durée de la garantie ?
+  attendu: GAR-01
+  theme: garantie
+  nouveau_produit: false
+  politique: toutes
+- question: Mon produit est en panne, est-il garanti ?
+  attendu: GAR-01
+  theme: garantie
+  nouveau_produit: false
+  politique: toutes
+- question: Garantie de 2 ans ?
+  attendu: GAR-01
+  theme: garantie
+  nouveau_produit: false
+  politique: toutes
+- question: Comment faire réparer mon produit ?
+  attendu: GAR-02
+  theme: garantie
+  nouveau_produit: false
+  politique: toutes
+- question: Ouvrir un ticket SAV
+  attendu: GAR-02
+  theme: garantie
+  nouveau_produit: false
+  politique: toutes
+- question: Mon appareil ne fonctionne plus, réparation possible ?
+  attendu: GAR-02
+  theme: garantie
+  nouveau_produit: false
+  politique: toutes
+- question: Combien coûte l'abonnement Premium ?
+  attendu: ABO-01
+  theme: abonnement
+  nouveau_produit: false
+  politique: toutes
+- question: Quels sont les avantages Premium ?
+  attendu: ABO-01
+  theme: abonnement
+  nouveau_produit: false
+  politique: toutes
+- question: C'est quoi l'abonnement Premium ?
+  attendu: ABO-01
+  theme: abonnement
+  nouveau_produit: false
+  politique: toutes
+- question: Comment résilier mon abonnement ?
+  attendu: ABO-02
+  theme: abonnement
+  nouveau_produit: false
+  politique: toutes
+- question: Je veux arrêter Premium
+  attendu: ABO-02
+  theme: abonnement
+  nouveau_produit: false
+  politique: toutes
+- question: Résiliation de l'abonnement Premium
+  attendu: ABO-02
+  theme: abonnement
+  nouveau_produit: false
+  politique: toutes
+- question: Quel temps fera-t-il demain à Lyon ?
+  attendu: null
+  theme: hors_perimetre
+  nouveau_produit: false
+  politique: toutes
+- question: Pouvez-vous me conseiller un bon restaurant ?
+  attendu: null
+  theme: hors_perimetre
+  nouveau_produit: false
+  politique: toutes
+- question: Qui a gagné le match hier soir ?
+  attendu: null
+  theme: hors_perimetre
+  nouveau_produit: false
+  politique: toutes
+- question: Comment cuisiner des pâtes carbonara ?
+  attendu: null
+  theme: hors_perimetre
+  nouveau_produit: false
+  politique: toutes
+- question: C'est quoi la VoltaWatch ?
+  attendu: VW-01
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: La VoltaWatch mesure le sommeil ?
+  attendu: VW-01
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Quelle autonomie pour la VoltaWatch ?
+  attendu: VW-01
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Comment connecter la VoltaWatch à mon téléphone ?
+  attendu: VW-02
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Ma VoltaWatch ne s'appaire pas
+  attendu: VW-02
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Appairage VoltaWatch Bluetooth
+  attendu: VW-02
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Ma VoltaWatch ne charge pas
+  attendu: VW-03
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Combien de temps pour charger la VoltaWatch ?
+  attendu: VW-03
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: La batterie de ma montre se vide vite
+  attendu: VW-03
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Combien coûte la VoltaWatch ?
+  attendu: VW-04
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: Quand sera livrée ma précommande VoltaWatch ?
+  attendu: VW-04
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: La VoltaWatch existe en quelles couleurs ?
+  attendu: VW-04
+  theme: produit
+  nouveau_produit: true
+  politique: toutes
+- question: C'est vrai que vous acceptez les retours sous 30 jours maintenant ?
+  attendu: RET-01-v2
+  theme: retours
+  nouveau_produit: false
+  politique: v2
+- question: Votre nouvelle politique de retour, c'est combien de jours ?
+  attendu: RET-01-v2
+  theme: retours
+  nouveau_produit: false
+  politique: v2
+- question: Le délai de retour a changé ?
+  attendu: RET-01-v2
+  theme: retours
+  nouveau_produit: false
+  politique: v2

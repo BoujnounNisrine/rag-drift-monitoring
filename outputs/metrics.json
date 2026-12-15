@@ -1,0 +1,20 @@
+{
+  "dvc_data_hash": "local-111afd89ff042288536b9c20093c90e4",
+  "revue_humaine": {
+    "vraies_alertes": 2,
+    "fausses_alertes": 0,
+    "degradations_manquees": 0,
+    "exactitude_reelle_S7": 0.8844,
+    "taux_transfert_S7": 0.0367,
+    "latence_p95_S7_ms": 1766.1,
+    "index_champion": 5
+  },
+  "sans_revue": {
+    "exactitude_reelle_S7": 0.6088,
+    "taux_transfert_S7": 0.2167
+  },
+  "rejeu_S4": {
+    "exactitude_avant": 0.5836,
+    "exactitude_apres": 0.8771
+  }
+}

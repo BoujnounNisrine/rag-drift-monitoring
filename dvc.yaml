@@ -1,0 +1,42 @@
+# Pipeline DVC (TP2 / TP3) : `dvc repro` rejoue uniquement les étapes dont une dépendance a changé.
+# Données : `dvc add data/raw` (documents sources) ; code, prompt, params et fichiers .dvc : Git.
+stages:
+  validate:
+    cmd: python run_all.py --valider
+    deps:
+      - data/raw
+      - data/evaluation/questions.yaml
+      - prompts/assistant_support.txt
+      - src/rag_monitoring/valider_donnees.py
+      - src/rag_monitoring/quality_gates.py
+
+  monitor:
+    cmd: python run_all.py
+    deps:
+      - data/raw
+      - data/evaluation/questions.yaml
+      - prompts/assistant_support.txt
+      - src/rag_monitoring
+      - run_all.py
+    params:
+      - simulation
+      - rag
+      - latence
+      - finops
+      - slo
+      - drift
+      - sante
+      - quality_gates
+      - processus
+    outs:
+      - outputs/traces_revue_humaine.csv
+      - outputs/traces_sans_revue.csv
+      - outputs/hebdo_revue_humaine.csv
+      - outputs/hebdo_sans_revue.csv
+      - outputs/registre_index.json
+      - outputs/dashboard.html
+      - docs/incidents:
+          cache: false
+    metrics:
+      - outputs/metrics.json:
+          cache: false

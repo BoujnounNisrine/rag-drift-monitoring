@@ -1,0 +1,107 @@
+[
+ {
+  "id": "INC-S3",
+  "semaine_detection": 3,
+  "alertes": [
+   "CHANGEMENT_RECENT",
+   "LATENCE_HAUTE",
+   "DOCS_OBSOLETES"
+  ],
+  "recommandation": "REVUE_CHANGEMENT",
+  "nature": "changement (endogène)",
+  "gravite": "élevée",
+  "signaux": {
+   "psi_tokens_question": 0.045,
+   "psi_themes": 0.145,
+   "distance_cosinus": 0.086,
+   "bruit_distance_p99": 0.082,
+   "auc_classifieur": 0.561,
+   "taux_nouveaute": 0.003,
+   "psi_tokens_contexte": 8.336,
+   "changement_recent": true,
+   "latence_p95_ms": 2318.015,
+   "taux_transfert_humain": 0.04,
+   "baisse_score_top1": -0.064,
+   "taux_sans_doc_pertinent": 0.103,
+   "part_reponses_obsoletes": 0.056,
+   "part_hors_perimetre": 0.013,
+   "part_sujet_non_couvert": 0.027
+  },
+  "analyse": "Index v2 construit le 2026-10-26 (Publication politique de retour v2 + top_k 3→6). Écarts avec v1 : top_k 3 → 6 ; documents ajoutés ['RET-01-v2'] ; versions remplacées toujours indexées ['RET-01']. Le saut de latence et de tokens_contexte commence à cette date ; les questions des clients n'ont pas changé.",
+  "limiter": "Retour arrière vers v1 écarté : v1 ne contient que l'ancienne politique (réponse fausse pour toutes les questions de retour). On prépare un correctif.",
+  "corriger": [
+   {
+    "version": 3,
+    "motif": "Correctif INC-S3 : retrait de ['RET-01'], top_k remis à 3",
+    "gates_ok": true,
+    "gates_en_echec": [],
+    "decision": "approuvée -> champion, déployée en S4"
+   }
+  ],
+  "resultat": {
+   "semaine": 4,
+   "recommandation": "REVUE_DONNEES",
+   "taux_transfert_humain": 0.29,
+   "latence_p95_ms": 1772,
+   "part_reponses_obsoletes": 0.0
+  }
+ },
+ {
+  "id": "INC-S4",
+  "semaine_detection": 4,
+  "alertes": [
+   "DRIFT_DONNEES",
+   "DRIFT_EMBEDDINGS",
+   "CHANGEMENT_RECENT",
+   "TRANSFERTS_HAUTS",
+   "RECUPERATION_DEGRADEE"
+  ],
+  "recommandation": "REVUE_DONNEES",
+  "nature": "drift (exogène)",
+  "gravite": "élevée",
+  "signaux": {
+   "psi_tokens_question": 0.059,
+   "psi_themes": 0.353,
+   "distance_cosinus": 0.347,
+   "bruit_distance_p99": 0.082,
+   "auc_classifieur": 0.644,
+   "taux_nouveaute": 0.31,
+   "psi_tokens_contexte": 0.218,
+   "changement_recent": true,
+   "latence_p95_ms": 1772.165,
+   "taux_transfert_humain": 0.29,
+   "baisse_score_top1": 0.176,
+   "taux_sans_doc_pertinent": 0.38,
+   "part_reponses_obsoletes": 0.0,
+   "part_hors_perimetre": 0.023,
+   "part_sujet_non_couvert": 0.267
+  },
+  "analyse": "Motifs de transfert renseignés par les conseillers : 2% des questions sont hors périmètre (comme d'habitude), 27% portent sur un sujet du domaine non couvert. Termes émergents dans les questions sans réponse : voltawatch, montre, charge, appairage, bluetooth. Aucun changement de configuration n'explique la hausse des transferts : drift exogène (nouveau sujet). Demande de documentation envoyée à l'équipe produit.",
+  "limiter": "Mode dégradé : les questions sans réponse sont déjà transférées à un conseiller ; message d'attente spécifique pour la VoltaWatch.",
+  "corriger": [
+   {
+    "version": 4,
+    "motif": "fiches VoltaWatch (1re soumission)",
+    "gates_ok": false,
+    "gates_en_echec": [
+     "G1 validation du corpus : VW-03 : champ(s) manquant(s) ou vide(s) ['version']; VW-04 : champ(s) manquant(s) ou vide(s) ['text']"
+    ],
+    "decision": "rejetée par les Quality Gates (renvoyée à l'auteur)"
+   },
+   {
+    "version": 5,
+    "motif": "fiches VoltaWatch (2e soumission corrigée)",
+    "gates_ok": true,
+    "gates_en_echec": [],
+    "decision": "approuvée -> champion, déployée en S5"
+   }
+  ],
+  "resultat": {
+   "semaine": 5,
+   "recommandation": "SURVEILLER",
+   "taux_transfert_humain": 0.043,
+   "latence_p95_ms": 1751,
+   "part_reponses_obsoletes": 0.0
+  }
+ }
+]

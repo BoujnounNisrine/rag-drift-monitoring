@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitoring du RAG — tableau de bord interactif</title>
+<style>
+:root{--dark:#14213D;--bg:#F7F5F0;--card:#FFFFFF;--line:#E3E6EC;--text:#1F2937;--muted:#6B7280;
+--blue:#257DE0;--orange:#E2651F;--grey:#9C9C9C;--violet:#6A4CE2;--ok:#127A2E;--info:#946200;--alert:#C2272D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+header{background:var(--dark);color:#F7F5F0;padding:20px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0;font-weight:650}
+header p{margin:2px 0 0;color:#C9D3E6;font-size:13px}
+header a{color:#F5A36B;margin-left:auto;font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:20px 24px 60px;display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font:inherit;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--dark);color:#fff}
+.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;text-align:left;font:inherit;display:flex;flex-direction:column;gap:4px}
+.wk.sel{outline:2px solid var(--dark);border-color:var(--dark)}
+.wk b{font-size:13px}
+.wk small{color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-weight:650;font-size:12px}
+.st.ok{color:var(--ok)}.st.info{color:var(--info)}.st.alert{color:var(--alert)}
+.st.changed{text-decoration:underline;text-underline-offset:3px}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:13.5px;font-weight:650}
+.legend{display:flex;gap:12px;font-size:11.5px;color:var(--muted);margin-bottom:2px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:fixed;pointer-events:none;background:var(--dark);color:#fff;padding:7px 9px;border-radius:7px;font-size:12px;line-height:1.45;display:none;z-index:9;white-space:nowrap}
+.detail h2{font-size:17px;margin:0 0 4px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.kpi{background:var(--bg);border-radius:9px;padding:9px 10px}
+.kpi span{display:block;font-size:11.5px;color:var(--muted)}
+.kpi b{font-size:19px}
+.kpi.bad b{color:var(--alert)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:#FDECEC;color:#8A1C1C;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600}
+.chip.neutral{background:#EEF1F6;color:var(--dark)}
+dl{display:grid;grid-template-columns:76px 1fr;gap:6px 10px;margin:10px 0 0;font-size:12.5px}
+dt{font-weight:650;color:var(--muted)}dd{margin:0}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 24px}
+.sl label{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+.sl input{width:100%}
+.btn{border:1px solid var(--dark);background:var(--dark);color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.ghost{background:none;color:var(--dark)}
+.ask{display:flex;gap:10px}
+.ask input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.answer{margin-top:12px;font-size:13.5px;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right}
+.note{font-size:12px;color:var(--muted)}
+.err{color:var(--alert)}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}.weeks{grid-template-columns:repeat(4,1fr)}.sliders{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Monitoring du RAG de support client</h1>
+<p>Projet 2 · 8 semaines simulées · S3 : réindexation par l’équipe (changement) · S4 : lancement de la VoltaWatch (drift)</p></div>
+<a href="/rapport" target="_blank">Rapport statique</a><a href="/docs" target="_blank" style="margin-left:14px">API /docs</a>
+</header>
+<main>
+<div class="bar">
+<span class="label">Politique</span>
+<div class="seg" id="pol">
+<button data-p="revue_humaine" class="on">Revue humaine + correction</button>
+<button data-p="sans_revue">Alertes non traitées</button>
+</div>
+<span class="note" id="polnote"></span>
+</div>
+
+<div class="weeks" id="weeks"></div>
+
+<div class="layout">
+<div class="charts" id="charts"></div>
+<div class="card detail" id="detail"></div>
+</div>
+
+<div class="card">
+<div class="bar" style="justify-content:space-between;margin-bottom:12px">
+<div><h3 style="margin:0">Seuils d’alerte</h3>
+<span class="note">Déplacez un curseur : diagnose() et decide() sont rejoués sur les mêmes semaines. Un statut souligné a changé par rapport aux seuils de params.yaml.</span></div>
+<button class="btn ghost" id="reset">Revenir aux seuils de params.yaml</button>
+</div>
+<div class="sliders" id="sliders"></div>
+<p class="note" id="diffnote" style="margin:12px 0 0"></p>
+</div>
+
+<div class="card">
+<h3>Poser une question au RAG (index en service)</h3>
+<div class="ask"><input id="q" value="Comment connecter la VoltaWatch à mon téléphone ?" aria-label="Question">
+<button class="btn" id="askbtn">Envoyer</button></div>
+<div class="answer" id="answer"></div>
+</div>
+
+<div class="card">
+<h3>Registre de l’index (historique_index)</h3>
+<div id="registre"></div>
+</div>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const SEUILS_UI = [
+  {k:"taux_transfert_max", label:"SLO transferts humains", min:0.05, max:0.35, step:0.01, pct:true},
+  {k:"latence_p95_ms", label:"SLO latence p95 (ms)", min:1500, max:2600, step:50},
+  {k:"part_reponses_obsoletes_max", label:"Réponses obsolètes max", min:0.005, max:0.08, step:0.005, pct:true},
+  {k:"psi_drift", label:"PSI : drift important", min:0.1, max:1.0, step:0.05},
+  {k:"taux_nouveaute_max", label:"Requêtes nouvelles max", min:0.02, max:0.4, step:0.01, pct:true},
+  {k:"auc_drift", label:"AUC du classifieur : drift", min:0.55, max:0.95, step:0.01},
+];
+const S = {pol:"revue_humaine", week:4, hebdo:{}, base:{}, seuils:{}, diag:null, incidents:[], reg:{}};
+const $ = id => document.getElementById(id);
+const pct = v => v==null ? "—" : (v*100).toFixed(v<0.1?1:0)+" %";
+const fmt2 = v => v==null ? "—" : v.toFixed(2);
+const STATUS = r => r==="AUCUNE_ACTION" ? ["ok","✓ OK"] : r==="SURVEILLER" ? ["info","▲ SURVEILLER"] : ["alert","● "+r];
+
+async function get(url, opt){ const r = await fetch(url, opt); if(!r.ok) throw new Error(url+" : "+r.status); return r.json(); }
+
+async function init(){
+  try{
+    const [h1,h2,seuils,inc,r1,r2] = await Promise.all([get("/api/hebdo?politique=revue_humaine"),
+      get("/api/hebdo?politique=sans_revue"), get("/api/seuils"), get("/api/incidents"),
+      get("/api/registre?politique=revue_humaine"), get("/api/registre?politique=sans_revue")]);
+    S.hebdo = {revue_humaine:h1, sans_revue:h2}; S.base = {...seuils}; S.seuils = {...seuils};
+    S.incidents = inc; S.reg = {revue_humaine:r1, sans_revue:r2};
+  }catch(e){ document.querySelector("main").innerHTML = `<p class="err">Données indisponibles (${e.message}). Lancez d’abord <code>python run_all.py</code>.</p>`; return; }
+  buildSliders(); render();
+}
+
+function rows(){ return S.hebdo[S.pol]; }
+function diagOf(w){
+  const base = rows().find(r=>r.week===w);
+  const d = S.diag && S.diag.find(x=>x.week===w);
+  return {reco: d ? d.recommandation : base.recommandation,
+          alertes: d ? d.alertes : (base.alertes ? base.alertes.split(", ").filter(Boolean) : []),
+          nature: d ? d.nature : base.nature, changed: d ? d.recommandation!==base.recommandation : false};
+}
+
+function render(){
+  document.querySelectorAll("#pol button").forEach(b=>b.classList.toggle("on", b.dataset.p===S.pol));
+  $("polnote").textContent = S.pol==="revue_humaine"
+    ? "Chaque alerte déclenche une revue humaine ; les corrections passent par les Quality Gates."
+    : "Les alertes sont émises mais personne ne les traite : l’index défectueux reste en service.";
+  renderWeeks(); renderCharts(); renderDetail(); renderRegistre(); renderDiffNote();
+}
+
+function renderWeeks(){
+  $("weeks").innerHTML = rows().map(r=>{
+    const d = diagOf(r.week); const [cls,txt] = STATUS(d.reco);
+    return `<button class="wk ${r.week===S.week?"sel":""}" data-w="${r.week}"><b>S${r.week}</b>
+      <small>${r.label.replace(/^S\d /,"")}</small><span class="st ${cls} ${d.changed?"changed":""}">${txt.replace("REVUE_","REVUE ")}</span></button>`;
+  }).join("");
+  document.querySelectorAll(".wk").forEach(b=>b.onclick=()=>{S.week=+b.dataset.w; render();});
+}
+
+const CHARTS = [
+  {id:"lat", title:"Latence p95 (ms)", series:[{k:"latence_p95_ms",name:"p95",color:"var(--blue)"}],
+   th:()=>({v:S.seuils.latence_p95_ms, label:"SLO"}), f:v=>Math.round(v)+" ms"},
+  {id:"tr", title:"Conversations transférées à un conseiller", series:[{k:"taux_transfert_humain",name:"total",color:"var(--blue)"},
+   {k:"part_hors_perimetre",name:"dont hors périmètre",color:"var(--grey)"}], th:()=>({v:S.seuils.taux_transfert_max,label:"SLO"}), f:pct, pct:true},
+  {id:"obs", title:"Réponses citant un document obsolète", series:[{k:"part_reponses_obsoletes",name:"obsolètes",color:"var(--blue)"}],
+   th:()=>({v:S.seuils.part_reponses_obsoletes_max,label:"seuil"}), f:pct, pct:true},
+  {id:"psi", title:"PSI des thèmes (axe borné à 1)", series:[{k:"psi_themes",name:"PSI",color:"var(--blue)"}],
+   th:()=>({v:S.seuils.psi_drift,label:"drift"}), f:fmt2, cap:1},
+  {id:"nv", title:"Requêtes nouvelles (sans voisin dans la référence)", series:[{k:"taux_nouveaute",name:"nouveauté",color:"var(--blue)"}],
+   th:()=>({v:S.seuils.taux_nouveaute_max,label:"seuil"}), f:pct, pct:true},
+  {id:"ex", title:"Exactitude", series:[{k:"exactitude",name:"échantillon annoté",color:"var(--blue)"},
+   {k:"vt_exactitude",name:"vérité terrain (simulation)",color:"var(--orange)",dash:true}], th:()=>({v:0.75,label:"SLO"}), f:pct, pct:true, pmax:1},
+];
+
+function renderCharts(){
+  $("charts").innerHTML = CHARTS.map(c=>`<div class="card"><h3>${c.title}</h3>
+    <div class="legend">${c.series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join("")}<span><i style="background:#999;height:1px;border-top:1px dashed #666"></i>${c.th().label}</span></div>
+    <div id="ch-${c.id}"></div></div>`).join("");
+  CHARTS.forEach(drawChart);
+}
+
+function drawChart(c){
+  const W=420,H=190,L=44,R=12,T=12,B=26, data=rows();
+  const n=data.length, x=i=>L+(W-L-R)*i/(n-1);
+  const th=c.th();
+  let vals=[]; c.series.forEach(s=>data.forEach(r=>{ if(r[s.k]!=null) vals.push(Math.min(r[s.k], c.cap||Infinity)); }));
+  // graduations « rondes » : pas de 1, 2, 2,5 ou 5 × 10^k
+  const raw=Math.max(...vals, th.v)*1.08, ymin=0;
+  const p10=Math.pow(10,Math.floor(Math.log10(raw/4)));
+  const step=[1,2,2.5,5,10].map(m=>m*p10).find(st=>raw/st<=5);
+  let ymax=c.cap || c.pmax || Math.ceil(raw/step)*step;
+  const y=v=>T+(H-T-B)*(1-(Math.min(v,ymax)-ymin)/(ymax-ymin));
+  const st=(c.cap||c.pmax)?ymax/4:step; let g="";
+  for(let v=ymin; v<=ymax+1e-9; v+=st){
+    g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF0F3"/>
+        <text x="${L-6}" y="${y(v)+4}" font-size="10" fill="#6B7280" text-anchor="end">${c.pct?+(v*100).toFixed(1)+"%":(v>=100?Math.round(v):+v.toFixed(2))}</text>`; }
+  data.forEach((r,i)=>{ g+=`<text x="${x(i)}" y="${H-8}" font-size="10.5" fill="${r.week===S.week?"#14213D":"#6B7280"}" font-weight="${r.week===S.week?700:400}" text-anchor="middle">S${r.week}</text>`; });
+  const si=data.findIndex(r=>r.week===S.week);
+  g=`<rect x="${x(si)-14}" y="${T}" width="28" height="${H-T-B}" fill="#14213D" opacity=".06" rx="4"/>`+g;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${y(th.v)}" y2="${y(th.v)}" stroke="#4B5563" stroke-dasharray="4 3"/>`;
+  c.series.forEach(s=>{
+    const pts=data.map((r,i)=>r[s.k]==null?null:[x(i),y(r[s.k])]);
+    let d=""; pts.forEach((p,i)=>{ if(!p) return; d+=(d&&pts[i-1]?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1); });
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2" ${s.dash?'stroke-dasharray="5 4"':""}/>`;
+    pts.forEach((p,i)=>{ if(p) g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${data[i].week===S.week?4.5:3}" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`; });
+    if(c.cap) data.forEach((r,i)=>{ if(r[s.k]>c.cap) g+=`<text x="${x(i)+8}" y="${T+12}" font-size="10" fill="#14213D" text-anchor="start">${r[s.k].toFixed(2)} ↑</text>`; });
+  });
+  g+=`<line id="cx-${c.id}" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#14213D" stroke-width="1" opacity="0"/>`;
+  data.forEach((r,i)=>{ g+=`<rect class="hit" data-i="${i}" x="${x(i)-(W-L-R)/(n-1)/2}" y="${T}" width="${(W-L-R)/(n-1)}" height="${H-T-B}" fill="transparent" style="cursor:pointer"/>`; });
+  const el=$("ch-"+c.id);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.title}">${g}</svg>`;
+  const tip=$("tip"), cx=el.querySelector("#cx-"+c.id);
+  el.querySelectorAll(".hit").forEach(h=>{
+    const i=+h.dataset.i, r=data[i];
+    h.onmousemove=e=>{ cx.setAttribute("x1",x(i)); cx.setAttribute("x2",x(i)); cx.setAttribute("opacity",".35");
+      tip.innerHTML=`<b>${r.label}</b><br>`+c.series.map(s=>`${s.name} : ${r[s.k]==null?"—":c.f(r[s.k])}`).join("<br>")+`<br>${th.label} : ${c.f(th.v)}`;
+      tip.style.display="block"; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+10)+"px"; };
+    h.onmouseleave=()=>{ tip.style.display="none"; cx.setAttribute("opacity","0"); };
+    h.onclick=()=>{ S.week=r.week; tip.style.display="none"; render(); };
+  });
+}
+
+function renderDetail(){
+  const r=rows().find(r=>r.week===S.week), d=diagOf(S.week), [cls,txt]=STATUS(d.reco);
+  const k=(label,v,bad)=>`<div class="kpi ${bad?"bad":""}"><span>${label}</span><b>${v}</b></div>`;
+  let html=`<h2>${r.label}</h2><span class="st ${cls}">${txt}</span> <span class="note">${d.nature||""}</span>
+  <div class="kpis">
+    ${k("Latence p95", Math.round(r.latence_p95_ms)+" ms", r.latence_p95_ms>S.seuils.latence_p95_ms)}
+    ${k("Transferts", pct(r.taux_transfert_humain), r.taux_transfert_humain>S.seuils.taux_transfert_max)}
+    ${k("Exactitude (échantillon)", pct(r.exactitude), r.exactitude<0.75)}
+    ${k("Coût par tâche réussie", r.cout_par_tache_reussie_proxy_eur.toFixed(2)+" €", false)}
+    ${k("Hors périmètre", pct(r.part_hors_perimetre), false)}
+    ${k("Index en service", "v"+r.index_version+" (top_k "+r.top_k+")", false)}
+  </div>
+  <div class="label">Alertes</div><div class="chips">${d.alertes.length?d.alertes.map(a=>`<span class="chip">${a}</span>`).join(""):'<span class="chip neutral">aucune</span>'}</div>`;
+  if(r.termes_emergents) html+=`<div class="label" style="margin-top:8px">Termes émergents (questions sans réponse)</div><div class="chips">${r.termes_emergents.split(", ").map(t=>`<span class="chip neutral">${t}</span>`).join("")}</div>`;
+  const inc=S.pol==="revue_humaine" && S.incidents.find(i=>i.semaine_detection===S.week);
+  if(inc){
+    html+=`<div class="label" style="margin-top:12px">Revue ${inc.id}</div><dl>
+      <dt>Limiter</dt><dd>${inc.limiter}</dd><dt>Analyser</dt><dd>${inc.analyse}</dd>
+      <dt>Corriger</dt><dd>${inc.corriger.map(e=>`v${e.version} : ${e.decision}${e.gates_en_echec.length?"<br><span class='note'>"+e.gates_en_echec.join("; ")+"</span>":""}`).join("<br>")}</dd>
+      ${inc.resultat?`<dt>Résultat</dt><dd>S${inc.resultat.semaine} : transferts ${pct(inc.resultat.taux_transfert_humain)}, p95 ${inc.resultat.latence_p95_ms} ms</dd>`:""}</dl>`;
+  } else if(S.pol==="sans_revue" && !["AUCUNE_ACTION","SURVEILLER"].includes(d.reco)){
+    html+=`<p class="note" style="margin-top:12px">Une revue est recommandée, mais personne ne la traite dans cette politique.</p>`;
+  }
+  $("detail").innerHTML=html;
+}
+
+function buildSliders(){
+  $("sliders").innerHTML=SEUILS_UI.map(s=>`<div class="sl"><label for="s-${s.k}"><span>${s.label}</span><b id="v-${s.k}"></b></label>
+    <input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.step}" value="${S.seuils[s.k]}"></div>`).join("");
+  SEUILS_UI.forEach(s=>{
+    const inp=$("s-"+s.k), out=$("v-"+s.k), show=()=>out.textContent=s.pct?pct(+inp.value):(+inp.value>=100?Math.round(+inp.value):(+inp.value).toFixed(2));
+    show(); inp.oninput=()=>{ show(); S.seuils[s.k]=+inp.value; renderCharts(); };
+    inp.onchange=rediag;
+  });
+  $("reset").onclick=()=>{ S.seuils={...S.base}; S.diag=null; SEUILS_UI.forEach(s=>{ $("s-"+s.k).value=S.base[s.k]; $("s-"+s.k).oninput(); }); render(); };
+}
+
+async function rediag(){
+  const same = SEUILS_UI.every(s=>Math.abs(S.seuils[s.k]-S.base[s.k])<1e-9);
+  if(same){ S.diag=null; render(); return; }
+  try{ S.diag = await get("/api/diagnostic",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({politique:S.pol,seuils:S.seuils})}); }
+  catch(e){ $("diffnote").innerHTML=`<span class="err">${e.message}</span>`; return; }
+  render();
+}
+
+function renderDiffNote(){
+  if(!S.diag){ $("diffnote").textContent="Seuils de params.yaml : statuts d’origine."; return; }
+  const ch=rows().filter(r=>diagOf(r.week).changed).map(r=>"S"+r.week);
+  $("diffnote").textContent = ch.length ? `Avec ces seuils, ${ch.length} semaine(s) changent de statut : ${ch.join(", ")}.` : "Avec ces seuils, aucun statut ne change.";
+}
+
+function renderRegistre(){
+  const reg=S.reg[S.pol];
+  $("registre").innerHTML=`<table><tr><th>Version</th><th>Date</th><th>Auteur</th><th>Motif</th><th class="num">top_k</th><th class="num">Docs</th><th>Gates</th><th>Approbation</th><th>Alias</th></tr>`+
+    reg.map(v=>`<tr><td>v${v.version}</td><td>${v.date_construction}</td><td>${v.auteur}</td><td>${v.motif}</td><td class="num">${v.top_k}</td><td class="num">${v.n_docs}</td>
+      <td>${v.validation_status==="passed"?"✓ passed":v.validation_status==="failed"?"✗ failed":v.validation_status}</td><td>${v.approval_status||"—"}</td><td>${v.alias||""}</td></tr>`).join("")+`</table>`;
+}
+
+document.querySelectorAll("#pol button").forEach(b=>b.onclick=async()=>{ S.pol=b.dataset.p; S.diag=null; await rediag(); });
+
+$("askbtn").onclick=ask; $("q").onkeydown=e=>{ if(e.key==="Enter") ask(); };
+async function ask(){
+  const q=$("q").value.trim(); if(q.length<3) return;
+  $("answer").innerHTML='<span class="note">…</span>';
+  try{
+    const r=await get("/rag",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})});
+    $("answer").innerHTML=`<p style="margin:0 0 8px">${r.reponse}</p>
+      <div class="chips">${r.transfert_humain?'<span class="chip">transféré à un conseiller</span>':'<span class="chip neutral">réponse avec source</span>'}
+      ${r.documents_recuperes.map((d,i)=>`<span class="chip neutral">${d} · ${r.scores[i].toFixed(2)}${r.sources.includes(d)?" · cité":""}</span>`).join("")}</div>
+      <span class="note">Index v${r.index_version} · ${r.latence_ms} ms · trace ${r.id} (question anonymisée dans les logs)</span>`;
+  }catch(e){ $("answer").innerHTML=`<span class="err">${e.message}</span>`; }
+}
+
+init();
+</script>
+</body>
+</html>

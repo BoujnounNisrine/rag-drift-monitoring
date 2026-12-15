@@ -1,0 +1,133 @@
+# Base documentaire initiale (index v1). Versionnée avec DVC : dvc add data/raw
+- id: LIV-01
+  theme: livraison
+  version: 1
+  title: Délais de livraison standard
+  text: La livraison standard prend 3 à 5 jours ouvrés en France métropolitaine. Les commandes passées avant 14h
+    sont expédiées le jour même. Un e-mail de confirmation avec le numéro de suivi est envoyé à l'expédition.
+- id: LIV-02
+  theme: livraison
+  version: 1
+  title: Livraison express
+  text: La livraison express est livrée en 24 heures ouvrées pour 9,90 euros. Elle est disponible pour les commandes
+    passées avant 12h, du lundi au vendredi.
+- id: LIV-03
+  theme: livraison
+  version: 1
+  title: Suivi de colis
+  text: Pour suivre votre colis, utilisez le numéro de suivi reçu par e-mail sur la page Suivi de commande. Le statut
+    du colis est mis à jour à chaque étape du transport.
+- id: LIV-04
+  theme: livraison
+  version: 1
+  title: Colis perdu ou endommagé
+  text: Si votre colis est perdu ou arrive endommagé, signalez-le dans les 48 heures via le formulaire de réclamation.
+    Nous renvoyons l'article ou remboursons la commande après enquête du transporteur.
+- id: LIV-05
+  theme: livraison
+  version: 1
+  title: Livraison internationale
+  text: Nous livrons dans 25 pays de l'Union européenne ainsi qu'en Suisse. Les délais de livraison à l'international
+    sont de 5 à 10 jours ouvrés. Les frais de douane hors Union européenne sont à la charge du client.
+- id: RET-01
+  theme: retours
+  version: 1
+  title: Politique de retour
+  text: Vous disposez de 14 jours après réception pour retourner un article. L'article retourné doit être non utilisé
+    et dans son emballage d'origine. Le remboursement du retour est effectué sous 10 jours.
+- id: RET-02
+  theme: retours
+  version: 1
+  title: Étiquette de retour
+  text: Pour renvoyer un article, générez une étiquette de retour gratuite depuis votre espace client, rubrique
+    Mes commandes. Déposez ensuite le colis dans un point relais.
+- id: RET-03
+  theme: retours
+  version: 1
+  title: Échange d'article
+  text: Pour échanger un article contre une autre taille ou une autre couleur, faites une demande d'échange depuis
+    votre espace client. Le nouvel article est expédié dès réception de l'article renvoyé.
+- id: RET-04
+  theme: retours
+  version: 1
+  title: Remboursement
+  text: Le remboursement est versé sur le moyen de paiement utilisé lors de la commande. Selon votre banque, le
+    crédit peut apparaître sur votre compte bancaire sous 3 à 5 jours supplémentaires.
+- id: PAY-01
+  theme: paiement
+  version: 1
+  title: Moyens de paiement acceptés
+  text: Nous acceptons les cartes bancaires Visa, Mastercard et American Express, ainsi que PayPal et Apple Pay.
+    Le paiement est sécurisé par authentification 3D Secure.
+- id: PAY-02
+  theme: paiement
+  version: 1
+  title: Paiement en plusieurs fois
+  text: Le paiement en 3 ou 4 fois sans frais est disponible pour les commandes de 100 à 2000 euros, uniquement
+    par carte bancaire.
+- id: PAY-03
+  theme: paiement
+  version: 1
+  title: Facture
+  text: Votre facture est disponible au format PDF dans votre espace client, rubrique Mes commandes, dès l'expédition
+    de la commande.
+- id: PAY-04
+  theme: paiement
+  version: 1
+  title: Paiement refusé
+  text: Si votre paiement est refusé, vérifiez le plafond de votre carte et les informations saisies, puis contactez
+    votre banque. Vous pouvez aussi essayer un autre moyen de paiement.
+- id: PAY-05
+  theme: paiement
+  version: 1
+  title: Code promo
+  text: Un code promo se saisit dans le panier avant le paiement. Un seul code promo est utilisable par commande
+    et il ne s'applique pas aux frais de livraison.
+- id: CPT-01
+  theme: compte
+  version: 1
+  title: Créer un compte
+  text: Pour créer un compte client, cliquez sur Se connecter puis sur Créer un compte, et renseignez votre adresse
+    e-mail et un mot de passe.
+- id: CPT-02
+  theme: compte
+  version: 1
+  title: Mot de passe oublié
+  text: En cas de mot de passe oublié, cliquez sur Mot de passe oublié sur la page de connexion. Un lien de réinitialisation
+    valable 24 heures vous est envoyé par e-mail.
+- id: CPT-03
+  theme: compte
+  version: 1
+  title: Modifier son adresse
+  text: Vous pouvez modifier votre adresse de livraison dans votre espace client, rubrique Mes adresses. Pour une
+    commande déjà expédiée, l'adresse ne peut plus être modifiée.
+- id: CPT-04
+  theme: compte
+  version: 1
+  title: Supprimer son compte et ses données
+  text: Pour supprimer votre compte et vos données personnelles, envoyez une demande depuis la rubrique Confidentialité
+    de votre espace client. La suppression est effective sous 30 jours.
+- id: GAR-01
+  theme: garantie
+  version: 1
+  title: Garantie légale
+  text: Tous nos produits bénéficient de la garantie légale de conformité de 2 ans. En cas de panne, contactez le
+    service client avec votre numéro de commande.
+- id: GAR-02
+  theme: garantie
+  version: 1
+  title: Réparation et SAV
+  text: Pour une réparation, créez un ticket SAV depuis votre espace client. Un technicien diagnostique le produit
+    sous 7 jours et propose une réparation ou un remplacement.
+- id: ABO-01
+  theme: abonnement
+  version: 1
+  title: Abonnement Premium
+  text: L'abonnement Premium coûte 49 euros par an. Il donne accès à la livraison express gratuite et aux ventes
+    privées.
+- id: ABO-02
+  theme: abonnement
+  version: 1
+  title: Résilier l'abonnement Premium
+  text: Pour résilier votre abonnement Premium, rendez-vous dans votre espace client, rubrique Abonnement, puis
+    cliquez sur Résilier. La résiliation prend effet à la fin de la période en cours.

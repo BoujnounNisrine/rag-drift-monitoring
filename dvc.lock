@@ -1,0 +1,136 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python run_all.py --valider
+    deps:
+    - path: data/evaluation/questions.yaml
+      hash: md5
+      md5: 96252651a2daed1ad59233cc1ec4fdca
+      size: 11323
+    - path: data/raw
+      hash: md5
+      md5: f5283dee9e2fa8192a12023d2d4bda9a.dir
+      size: 7280
+      nfiles: 3
+    - path: prompts/assistant_support.txt
+      hash: md5
+      md5: 4252ca2656eeeb9eb5062fb228ee454c
+      size: 751
+    - path: src/rag_monitoring/quality_gates.py
+      hash: md5
+      md5: 433374fc9e6f1ac72d18f04c3ca1fb7e
+      size: 9097
+    - path: src/rag_monitoring/valider_donnees.py
+      hash: md5
+      md5: a759d4c952305623e213831d95818258
+      size: 2738
+  monitor:
+    cmd: python run_all.py
+    deps:
+    - path: data/evaluation/questions.yaml
+      hash: md5
+      md5: 96252651a2daed1ad59233cc1ec4fdca
+      size: 11323
+    - path: data/raw
+      hash: md5
+      md5: f5283dee9e2fa8192a12023d2d4bda9a.dir
+      size: 7280
+      nfiles: 3
+    - path: prompts/assistant_support.txt
+      hash: md5
+      md5: 4252ca2656eeeb9eb5062fb228ee454c
+      size: 751
+    - path: run_all.py
+      hash: md5
+      md5: cbf39fc2922eb00d73e1466c9c872e4a
+      size: 8690
+    - path: src/rag_monitoring
+      hash: md5
+      md5: 6bfca204caa03b57df9f1c8cae6d6b43.dir
+      size: 270317
+      nfiles: 30
+    params:
+      params.yaml:
+        drift:
+          psi_surveiller: 0.1
+          psi_drift: 0.25
+          auc_drift: 0.7
+          taux_nouveaute_max: 0.1
+          quantile_nouveaute: 0.02
+          repetitions_test_aa: 200
+        finops:
+          prix_entree_eur_par_million_tokens: 0.6
+          prix_sortie_eur_par_million_tokens: 1.8
+          cout_transfert_humain_eur: 2.5
+        latence:
+          base_ms: 200
+          prefill_ms_par_token: 4.0
+          decode_ms_par_token: 6.0
+          bruit_sigma: 0.1
+        processus:
+          delai_correction_semaines: 1
+          nouvelle_reference_apres_correction: true
+        quality_gates:
+          recall3_min: 0.85
+          exactitude_min: 0.8
+          faithfulness_min: 0.9
+          non_regression_delta: 0.05
+          exactitude_min_par_theme: 0.6
+          exactitude_min_nouveaux_cas: 0.8
+        rag:
+          top_k: 3
+          seuil_reponse: 0.22
+          seuil_pertinence: 0.3
+          citation_ratio: 0.85
+          max_sources: 2
+        sante:
+          baisse_score_top1_max: 0.15
+          taux_sans_doc_pertinent_max: 0.25
+          part_reponses_obsoletes_max: 0.02
+        simulation:
+          seed: 42
+          requetes_par_semaine: 300
+          date_debut: '2026-10-05'
+          taille_echantillon_annote: 60
+          part_questions_avec_donnees_perso: 0.06
+        slo:
+          latence_p95_ms: 2000
+          part_requetes_lentes_max: 0.05
+          taux_transfert_max: 0.15
+          exactitude_min: 0.75
+          burn_rate_alerte_rapide: 2.0
+          burn_rate_alerte_lente: 1.0
+    outs:
+    - path: docs/incidents
+      hash: md5
+      md5: 3214aac75e30d03c3ef51b7ef5e72220.dir
+      size: 6067
+      nfiles: 2
+    - path: outputs/dashboard.html
+      hash: md5
+      md5: 8078ffb8a1d43e81c2f985feff67f652
+      size: 868028
+    - path: outputs/hebdo_revue_humaine.csv
+      hash: md5
+      md5: 6f9e2a4357584b9e583cb083d690b69e
+      size: 6958
+    - path: outputs/hebdo_sans_revue.csv
+      hash: md5
+      md5: 3557454d0da530d12fda19c46a2f1c20
+      size: 7301
+    - path: outputs/metrics.json
+      hash: md5
+      md5: 093e6c2d42a238bd31b491604c18883e
+      size: 492
+    - path: outputs/registre_index.json
+      hash: md5
+      md5: e5b81a059b2ef7063d8633f4e861b308
+      size: 46551
+    - path: outputs/traces_revue_humaine.csv
+      hash: md5
+      md5: cab2d5b68bde5891bd8b1d9750f69038
+      size: 971139
+    - path: outputs/traces_sans_revue.csv
+      hash: md5
+      md5: b13b22023990c822ef0d7aecd31d0665
+      size: 980786

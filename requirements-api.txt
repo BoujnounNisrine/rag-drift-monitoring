@@ -1,0 +1,8 @@
+# Dépendances minimales de l'image Docker de serving (pas de matplotlib, pas d'outils de test)
+numpy>=1.26,<3.0
+pandas>=2.1,<3.0
+scipy>=1.11,<2.0
+scikit-learn>=1.4,<2.0
+pyyaml>=6.0,<7.0
+fastapi>=0.110,<1.0
+uvicorn>=0.29,<1.0

@@ -1,0 +1,6 @@
+version,date_construction,auteur,motif,top_k,n_docs,hash_documents,hash_prompt,validation_status,approval_status,alias
+1,2026-10-05,equipe-rag,Index initial,3,22,f21e5465,4252ca26,passed,approved (responsable-support),
+2,2026-10-26,equipe-rag,Publication politique de retour v2 + top_k 3→6,6,23,410f269b,4252ca26,non évaluée,promotion directe (sans revue),
+3,2026-11-01,astreinte,"Correctif INC-S3 : retrait de ['RET-01'], top_k remis à 3",3,22,9846741f,4252ca26,passed,approved (responsable-support),
+4,2026-11-08,equipe-doc,fiches VoltaWatch (1re soumission),3,26,265bb23a,4252ca26,failed,,
+5,2026-11-08,equipe-doc,fiches VoltaWatch (2e soumission corrigée),3,26,a9592123,4252ca26,passed,approved (responsable-support),"candidate, champion"

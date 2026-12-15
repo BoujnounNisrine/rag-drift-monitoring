@@ -1,0 +1,15 @@
+# Environnements et caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.coverage
+# MLflow local
+mlruns/
+mlflow.db
+# Traces de l'API (données d'exécution)
+outputs/traces_api.jsonl
+# Après `dvc add data/raw`, DVC ajoute ici /data/raw ; après `dvc repro`, il ajoute les sorties du
+# stage monitor (outputs/*). Seuls les fichiers .dvc, dvc.yaml et dvc.lock vont dans Git.
