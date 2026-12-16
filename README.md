@@ -4,9 +4,6 @@ Mini-système MLOps qui **surveille** un assistant RAG de support client, **diag
 vient d'un drift (les clients changent) ou d'un changement (l'équipe a modifié le système), **déclenche une revue
 humaine**, puis **corrige** via un registre de versions de l'index, des Quality Gates et une approbation.
 
-Cours *MLOps — Monitoring, Drift et IA responsable*, ISDIA3, 2026/2027. Le projet reprend les outils et méthodes
-des chapitres 4, 5, 7, 8 et des TP2 (DVC), TP3 (RAG versionné), TP4, TP chap. 5, TP7 et TP8 (correspondances dans
-le notebook, section 0).
 
 ## Démarrage rapide
 
@@ -59,7 +56,7 @@ Les fiches font 25 à 45 mots : une fiche = un passage indexé (pas de découpag
 Configurez un remote (`dvc remote add`, puis `dvc pull` dans le workflow) ou laissez ces petits fichiers
 YAML dans Git.
 
-## API (chapitre 5)
+## API 
 
 ```bash
 python run_all.py                                        # crée outputs/registre_index.json
@@ -150,12 +147,6 @@ docker run --rm -p 8000:8000 -e INDEX_ALIAS=candidate rag-support:2.0.0   # serv
   bloqué la réindexation de S3.
 - Rejeu du trafic de S4 avec l'index corrigé : exactitude **58 % → 88 %**, transferts **29 % → 7 %**.
 
-## Utiliser le mini-RAG de l'enseignant
-
-Le projet ne dépend que de `answer(question)` et de son format de sortie (`RAGAnswer` : documents récupérés,
-scores, réponse, sources, tokens). Écrivez un adaptateur qui expose cette méthode et le constructeur
-`from_params(documents, params, top_k)`, puis remplacez `MiniRAG` dans `pipeline.py` et `app/main.py`.
-Recalibrez ensuite les seuils de score (`seuil_reponse`, `seuil_pertinence`) et de latence dans `params.yaml`.
 
 ## Reproductibilité
 
