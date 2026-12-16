@@ -22,7 +22,7 @@ Ouvrez **`outputs/dashboard.html`** dans un navigateur.
 Notebook commenté (déjà exécuté) : `pip install jupyter` puis `jupyter notebook notebooks/projet2_rag_drift.ipynb`.
 Le régénérer sans Jupyter : `python tools/build_notebook.py` (~30 s).
 
-## Versionnement et traçabilité (TP2 / TP3)
+## Versionnement et traçabilité 
 
 | Outil | Rôle dans ce projet |
 |---|---|
