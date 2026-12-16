@@ -36,7 +36,7 @@ def dvc_data_hash(dvc_path: Path = ROOT / "data" / "raw.dvc") -> str:
         return meta["outs"][0].get("md5") or meta["outs"][0].get("hash")
     except Exception:
         import hashlib
-        h = hashlib.md5()
+        h = hashlib.md5(usedforsecurity=False)
         for f in sorted((ROOT / "data").rglob("*.yaml")):
             h.update(f.read_bytes())
         return "local-" + h.hexdigest()

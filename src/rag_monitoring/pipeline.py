@@ -151,7 +151,8 @@ def _traiter_revue(reg, week, reco, alertes, signaux, termes, params, metriques_
 # =========================================================================== simulation
 def run_simulation(politique: str = "revue_humaine", trafic=None, params: dict = C.P,
                    verbose: bool = False) -> Resultat:
-    assert politique in POLITIQUES
+    if politique not in POLITIQUES:
+        raise ValueError(f"politique inconnue : {politique}")
     trafic = trafic or generer_trafic(params)
     reg = RegistreIndex()
     v1 = reg.enregistrer(BASE_DOCUMENTS, params["rag"]["top_k"], _date_semaine(params, 0), "equipe-rag",

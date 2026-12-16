@@ -19,7 +19,7 @@ def charger_prompt(path: Path | str = PROMPT_PATH) -> str:
 
 
 def hash_fichier(path: Path | str) -> str:
-    return hashlib.md5(Path(path).read_bytes()).hexdigest()
+    return hashlib.md5(Path(path).read_bytes(), usedforsecurity=False).hexdigest()
 
 
 def load_params(path: Path | str = PARAMS_PATH) -> dict:

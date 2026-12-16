@@ -59,4 +59,4 @@ def brouillon_documentation_voltawatch():
 def hash_documents(documents: list[dict]) -> str:
     """Empreinte MD5 d'un ensemble de documents (indépendante de l'ordre)."""
     contenu = json.dumps(sorted(documents, key=lambda d: d.get("id", "")), ensure_ascii=False, sort_keys=True)
-    return hashlib.md5(contenu.encode("utf-8")).hexdigest()
+    return hashlib.md5(contenu.encode("utf-8"), usedforsecurity=False).hexdigest()
