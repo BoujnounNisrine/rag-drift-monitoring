@@ -8,6 +8,7 @@ __pycache__/
 .coverage
 # MLflow local
 mlruns/
+mlartifacts/
 mlflow.db
 # Traces de l'API (données d'exécution)
 outputs/traces_api.jsonl
